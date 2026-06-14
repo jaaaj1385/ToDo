@@ -1,0 +1,40 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروژه Todo List</title>
+    <link rel="stylesheet" href="./src/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="section">
+            <div class="todo-header">
+                <h1>لیست کارها</h1>
+            </div>
+
+            <div class="input-todo">
+                <input id="name" type="text" placeholder="نام خود را وارد کنید">
+                <input id="texts" type="text" placeholder="متن را اینجا وارد کنید">
+                <input id="num" type="number" placeholder="اولویت کار را وارد کنید">
+                <button> تایید </button>
+            </div>
+
+            <ul class="todo-list">
+            </ul>
+
+            <div class="info-box">
+                <span>شما <span class="pendingTasks"></span> تسک برای انجام دارید.</span>
+                <button>پاک کردن همه</button>
+            </div>
+            <div class="menu">
+                <input id="name2" type="text" placeholder="نام">
+                <button type="submit">تایید</button>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="./src/js/main.js"></script>
+
+</html>
