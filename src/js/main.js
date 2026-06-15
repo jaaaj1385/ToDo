@@ -5,6 +5,16 @@ const deleteAllBtn = document.querySelector(".info-box button");
 const namebox = document.getElementById("name");
 const number = document.getElementById("num");
 
+number.onkeyup = () => {
+    let userEnteredValue = number.value;
+
+    if(userEnteredValue.trim() != 0){
+        addBtn.classList.add("active")
+    }else {
+        addBtn.classList.remove("active")
+    }
+}
+
 namebox.onkeyup = () => {
     let userEnteredValue = namebox.value;
 
@@ -24,6 +34,7 @@ inputBox.onkeyup = () => {
         addBtn.classList.remove("active")
     }
 }
+
 addBtn.addEventListener('click' , function(){
     let userEnteredValue = number.value + "- " + namebox.value + ": " + inputBox.value;
 
@@ -34,6 +45,10 @@ addBtn.addEventListener('click' , function(){
 
     showTasks()
     addBtn.classList.remove("active")
+    inputBox.value = '';
+    namebox.value = '';
+    number.value = '';
+    namebox.focus();
 })
 
 showTasks()
@@ -62,7 +77,7 @@ function showTasks(){
         <li class="box">
             ${element}
             <div class="btn">
-                <button id="del" onclick="deleteTask(${index})">حذف</button>
+                <button id="delete" onclick="deleteTask(${index})">حذف</button>
                 <button id="edit" onclick="ToggleMenu()">ویرایش</button>
             </div>
         </li>
@@ -87,5 +102,41 @@ function deleteTask(index){
 
 deleteAllBtn.addEventListener('click' , function(){
     localStorage.removeItem('todo');
+    showTasks()
+})
+
+const editedname = document.getElementById("name2");
+const editedinput = document.getElementById("texts2");
+const editedBtn = document.querySelector(".menu button");
+
+editedname.onkeyup = () => {
+    let userEnteredValue = editedname.value;
+
+    if(userEnteredValue.trim() != 0){
+        editedBtn.classList.add("active")
+    }else {
+        editedBtn.classList.remove("active")
+    }
+}
+
+editedinput.onkeyup = () => {
+    let userEnteredValue = editedinput.value;
+
+    if(userEnteredValue.trim() != 0){
+        editedBtn.classList.add("active")
+    }else {
+        editedBtn.classList.remove("active")
+    }
+}
+
+editedBtn.addEventListener('click' , function(){
+    localStorage.removeItem('todo');
+    let userEnteredValue = number.value + "- " + editedname.value + ": " + editedinput.value;
+
+    const getLocalStorageData = JSON.parse(localStorage.getItem('todo')) || [];
+    getLocalStorageData.push(userEnteredValue)
+
+    localStorage.setItem('todo' , JSON.stringify(getLocalStorageData))
+
     showTasks()
 })
