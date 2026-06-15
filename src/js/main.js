@@ -131,7 +131,9 @@ editedinput.onkeyup = () => {
 
 editedBtn.addEventListener('click' , function(){
     localStorage.removeItem('todo');
-    let userEnteredValue = number.value + "- " + editedname.value + ": " + editedinput.value;
+    namebox.value = editedname.value;
+    inputBox.value = editedinput.value;
+    let userEnteredValue = number.value + "- " + namebox.value + ": " + inputBox.value;
 
     const getLocalStorageData = JSON.parse(localStorage.getItem('todo')) || [];
     getLocalStorageData.push(userEnteredValue)
